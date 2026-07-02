@@ -148,16 +148,11 @@ const ProductList = () => {
       name: product.name,
       price: product.price,
       image: product.image,
-      category: Object.keys(products).find(cat => products[cat].includes(product)),
+      category: Object.keys(products).find(cat => products[cat].some(p => p.id === product.id)),
     }));
     
-    // Mark item as added
-    setAddedItems({ ...addedItems, [product.id]: true });
-    
-    // Reset after 2 seconds for demo purposes (optional)
-    setTimeout(() => {
-      setAddedItems({ ...addedItems, [product.id]: false });
-    }, 2000);
+    // Mark item as added and disable button permanently
+    setAddedItems(prevState => ({ ...prevState, [product.id]: true }));
   };
 
   return (

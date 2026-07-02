@@ -10,11 +10,11 @@ import AboutUs from './components/AboutUs';
 
 const LandingPage = () => {
   return (
-    <div className="landing-page">
+    <div className="landing-page background-image">
       <div className="landing-content">
-        <h1>🌿 Paradise Nursery 🌿</h1>
+        <h1>Welcome to Paradise Nursery</h1>
         <p>Bring the beauty of nature into your home with our premium houseplants</p>
-        <Link to="/products" className="get-started-btn">Get Started</Link>
+        <Link to="/products" className="get-started-btn" onClick={() => {}}>Get Started</Link>
       </div>
     </div>
   );

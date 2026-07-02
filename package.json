@@ -1,7 +1,7 @@
 {
-  "name": "paradise-nursery",
+  "name": "e-plantShopping",
   "version": "1.0.0",
-  "description": "A dynamic e-commerce application for an online plant shop",
+  "description": "Paradise Nursery - A dynamic e-commerce application for an online plant shop",
   "private": true,
   "dependencies": {
     "react": "^18.2.0",

@@ -10,6 +10,11 @@ const CartItem = () => {
   const totalPrice = useSelector((state) => state.cart.totalPrice);
   const totalQuantity = useSelector((state) => state.cart.totalQuantity);
 
+  // Calculate total amount dynamically
+  const calculateTotalAmount = () => {
+    return cartItems.reduce((total, item) => total + item.totalPrice, 0);
+  };
+
   const handleRemove = (itemId) => {
     dispatch(removeFromCart(itemId));
   };
@@ -27,6 +32,10 @@ const CartItem = () => {
 
   const handleCheckout = () => {
     alert('🚀 Coming Soon! Checkout feature will be available soon.');
+  };
+
+  const handleContinueShopping = () => {
+    // Navigation handled by Link component
   };
 
   if (cartItems.length === 0) {
@@ -81,7 +90,7 @@ const CartItem = () => {
                   <td className="quantity-cell">
                     <div className="quantity-controls">
                       <button 
-                        className="qty-btn"
+                        className="qty-btn decrease-btn"
                         onClick={() => handleDecreaseQuantity(item.id)}
                       >
                         −
@@ -89,11 +98,11 @@ const CartItem = () => {
                       <input 
                         type="text" 
                         value={item.quantity}
-                        className="qty-input"
+                        className="qty-input quantity-input"
                         readOnly
                       />
                       <button 
-                        className="qty-btn"
+                        className="qty-btn increase-btn"
                         onClick={() => handleIncreaseQuantity(item.id)}
                       >
                         +
@@ -105,7 +114,7 @@ const CartItem = () => {
                   </td>
                   <td className="action-cell">
                     <button 
-                      className="delete-btn"
+                      className="delete-btn remove-btn"
                       onClick={() => handleRemove(item.id)}
                       title="Remove from cart"
                     >
@@ -129,7 +138,7 @@ const CartItem = () => {
             
             <div className="summary-row">
               <span>Subtotal:</span>
-              <span>${totalPrice.toFixed(2)}</span>
+              <span>${calculateTotalAmount().toFixed(2)}</span>
             </div>
             
             <div className="summary-row">
@@ -139,14 +148,14 @@ const CartItem = () => {
             
             <div className="summary-row">
               <span>Tax (estimated):</span>
-              <span>${(totalPrice * 0.08).toFixed(2)}</span>
+              <span>${(calculateTotalAmount() * 0.08).toFixed(2)}</span>
             </div>
             
             <hr className="divider" />
             
             <div className="summary-row total-row">
-              <span>Total:</span>
-              <span>${(totalPrice * 1.08).toFixed(2)}</span>
+              <span>Total Amount:</span>
+              <span className="total-amount">${(calculateTotalAmount() * 1.08).toFixed(2)}</span>
             </div>
 
             <button 
@@ -158,7 +167,7 @@ const CartItem = () => {
 
             <p className="coming-soon-msg">✨ Coming Soon! ✨</p>
 
-            <Link to="/products" className="continue-shopping-link">
+            <Link to="/products" className="continue-shopping-link" onClick={handleContinueShopping}>
               ← Continue Shopping
             </Link>
 

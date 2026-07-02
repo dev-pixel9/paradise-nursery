@@ -47,7 +47,7 @@ const CartSlice = createSlice({
       state.totalPrice = state.items.reduce((total, item) => total + item.totalPrice, 0);
     },
 
-    // Increase item quantity
+    // Update item quantity
     updateQuantity: (state, action) => {
       const { itemId, quantity } = action.payload;
       const item = state.items.find((item) => item.id === itemId);

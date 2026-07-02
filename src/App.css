@@ -11,6 +11,14 @@ body {
   color: #333;
 }
 
+/* Background Image Class */
+.background-image {
+  background-image: url('https://images.unsplash.com/photo-1507919886019-0c06b8e8de94?w=1200&h=800&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
 /* Landing Page Styling */
 .landing-page {
   min-height: 100vh;
